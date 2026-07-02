@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Patrick Ahisu · Portfolio · Option 2</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        /* ── reset & base ── */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #faf8f5;
+            --card-bg: #ffffff;
+            --primary: #1e2b3c;
+            --primary-light: #2c3d54;
+            --accent: #c44536;
+            --accent-light: #f7e8e4;
+            --accent-soft: #fce9e5;
+            --text: #1e2b3c;
+            --text-muted: #5a6b7a;
+            --border: #e8e3dc;
+            --radius: 12px;
+            --shadow: 0 8px 28px -6px rgba(0, 0, 0, 0.07);
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 0;
+        }
+
+        /* ── container ── */
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 32px 24px 48px;
+        }
+
+        /* ── HERO HEADER ── */
+        .hero {
+            background: var(--primary);
+            color: #fff;
+            border-radius: var(--radius);
+            padding: 40px 44px 36px;
+            margin-bottom: 32px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            box-shadow: 0 12px 36px -8px rgba(30, 43, 60, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: -40%;
+            right: -10%;
+            width: 280px;
+            height: 280px;
+            background: rgba(196, 69, 54, 0.12);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-left {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+            z-index: 1;
+        }
+
+        .hero-avatar {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            background: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+            font-weight: 700;
+            color: #fff;
+            flex-shrink: 0;
+            box-shadow: 0 8px 24px rgba(196, 69, 54, 0.35);
+        }
+
+        .hero h1 {
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        .hero .subtitle {
+            font-size: 17px;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.78);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 4px;
+        }
+
+        .hero .subtitle .badge {
+            background: var(--accent);
+            padding: 2px 16px;
+            border-radius: 40px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .hero-right {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px 28px;
+            z-index: 1;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .hero-right a {
+            color: #fff;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: color var(--transition);
+        }
+
+        .hero-right a:hover {
+            color: var(--accent);
+        }
+
+        .hero-right i {
+            width: 18px;
+            text-align: center;
+            font-size: 15px;
+        }
+
+        /* ── cards ── */
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 28px 30px;
+            border: 1px solid var(--border);
+            transition: box-shadow var(--transition);
+        }
+
+        .card:hover {
+            box-shadow: 0 16px 40px -12px rgba(30, 43, 60, 0.10);
+        }
+
+        /* ── section titles ── */
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.01em;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .section-title i {
+            color: var(--accent);
+            font-size: 20px;
+            width: 28px;
+        }
+
+        /* ── summary ── */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 24px;
+        }
+
+        .summary-text {
+            font-size: 15px;
+            color: var(--text-muted);
+            line-height: 1.75;
+        }
+
+        .summary-stats {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background: var(--bg);
+            padding: 18px 20px;
+            border-radius: var(--radius);
+            border-left: 4px solid var(--accent);
+        }
+
+        .summary-stats .stat {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            padding: 4px 0;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        .summary-stats .stat:last-child {
+            border-bottom: 0;
+        }
+
+        .summary-stats .stat strong {
+            color: var(--primary);
+        }
+
+        .summary-stats .stat span:last-child {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* ── experience timeline ── */
+        .timeline {
+            position: relative;
+            padding-left: 24px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 6px;
+            top: 6px;
+            bottom: 6px;
+            width: 2px;
+            background: var(--border);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding: 0 0 26px 24px;
+        }
+
+        .timeline-item:last-child {
+            padding-bottom: 0;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -20px;
+            top: 8px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 3px solid var(--card-bg);
+            box-shadow: 0 0 0 2px var(--accent);
+        }
+
+        .timeline-item .exp-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 6px 12px;
+        }
+
+        .timeline-item .exp-header h3 {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .timeline-item .exp-header .company {
+            font-weight: 600;
+            color: var(--accent);
+            font-size: 15px;
+        }
+
+        .timeline-item .exp-header .date {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-muted);
+            background: var(--bg);
+            padding: 1px 16px;
+            border-radius: 30px;
+            white-space: nowrap;
+        }
+
+        .timeline-item .exp-desc {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-top: 8px;
+            list-style: none;
+        }
+
+        .timeline-item .exp-desc li {
+            position: relative;
+            padding-left: 22px;
+            margin-bottom: 4px;
+        }
+
+        .timeline-item .exp-desc li::before {
+            content: "◆";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-size: 10px;
+            top: 1px;
+        }
+
+        /* ── skills grid ── */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 16px;
+        }
+
+        .skill-category {
+            background: var(--bg);
+            border-radius: var(--radius);
+            padding: 16px 18px;
+            border: 1px solid var(--border);
+        }
+
+        .skill-category h4 {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .skill-category .tag-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .skill-category .tag-group span {
+            background: var(--card-bg);
+            padding: 2px 14px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text);
+            border: 1px solid var(--border);
+            transition: all var(--transition);
+        }
+
+        .skill-category .tag-group span:hover {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+
+        /* ── achievements ── */
+        .achieve-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 16px;
+        }
+
+        .achieve-card {
+            background: var(--accent-light);
+            border-radius: var(--radius);
+            padding: 18px 18px 16px;
+            border-left: 4px solid var(--accent);
+            transition: transform var(--transition), box-shadow var(--transition);
+        }
+
+        .achieve-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px -8px rgba(196, 69, 54, 0.18);
+        }
+
+        .achieve-card .num {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--accent);
+            line-height: 1;
+            display: block;
+        }
+
+        .achieve-card .label {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-top: 4px;
+        }
+
+        .achieve-card .desc {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        /* ── education & certs ── */
+        .edu-cert-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 24px;
+        }
+
+        .edu-list .edu-item {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .edu-list .edu-item:last-child {
+            border-bottom: 0;
+        }
+
+        .edu-list .edu-item .name {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 15px;
+        }
+
+        .edu-list .edu-item .meta {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .cert-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 12px;
+            align-content: flex-start;
+        }
+
+        .cert-list span {
+            background: var(--bg);
+            padding: 4px 16px 4px 12px;
+            border-radius: 40px;
+            font-size: 13px;
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .cert-list span i {
+            color: var(--accent);
+            font-size: 12px;
+        }
+
+        /* ── responsiveness ── */
+        @media (max-width: 920px) {
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .achieve-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .edu-cert-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 32px 28px;
+            }
+
+            .hero-right {
+                width: 100%;
+                justify-content: flex-start;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                padding: 16px 12px 32px;
+            }
+
+            .hero {
+                padding: 24px 20px;
+            }
+
+            .hero h1 {
+                font-size: 24px;
+            }
+
+            .hero-avatar {
+                width: 72px;
+                height: 72px;
+                font-size: 28px;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .achieve-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                padding: 20px 16px;
+            }
+
+            .timeline-item .exp-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .hero-right {
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+
+        /* ── utilities ── */
+        .mt-2 {
+            margin-top: 8px;
+        }
+        .mb-2 {
+            margin-bottom: 8px;
+        }
+        .text-accent {
+            color: var(--accent);
+        }
+        .fw-600 {
+            font-weight: 600;
+        }
+
+        /* small extra */
+        .footer-note {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border);
+            padding-top: 22px;
+        }
+
+        .footer-note i {
+            color: var(--accent);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- ═══ HERO HEADER ═══ -->
+        <header class="hero">
+            <div class="hero-left">
+                <div class="hero-avatar">
+                    <img src="./patrick.png" alt="Patrick Ahisu" style="width:100%; height:100%; border-radius:50%;" />
+                </div>
+                <div>
+                    <h1>Patrick Ahisu</h1>
+                    <div class="subtitle">
+                        <span>Technical Support Engineer II</span>
+                        <span style="font-size:14px; opacity:0.7;"><i class="fas fa-map-pin"></i> Lagos, Nigeria</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-right">
+                <a href="mailto:kunlexx33@gmail.com"><i class="fas fa-envelope"></i> kunlexx33@gmail.com</a>
+                <a href="tel:+2348134145780"><i class="fas fa-phone-alt"></i> +234 813 414 5780</a>
+                <a href="#" target="_blank"><i class="fab fa-linkedin-in"></i> linkedin.com/in/patrickahisu</a>
+            </div>
+        </header>
+
+        <!-- ═══ SUMMARY + STATS ═══ -->
+        <section class="summary-grid" style="margin-bottom:32px;">
+            <div class="card">
+                <div class="section-title" style="margin-bottom:12px;">
+                    <i class="fas fa-user-circle"></i> Profile
+                </div>
+                <p class="summary-text">
+                    Customer-focused Technical Support specialist with <strong>5+ years</strong> of experience delivering
+                    timely, effective assistance across diverse systems. Expert in troubleshooting hardware/software,
+                    Microsoft Office, Windows, and CRM platforms. Proven track record of managing tickets via phone,
+                    email, and chat while maintaining compliance and translating technical concepts for non-technical users.
+                    Dedicated to delivering exceptional customer experiences with clarity, patience, and professionalism.
+                </p>
+            </div>
+            <div class="card" style="padding:20px 24px;">
+                <div class="summary-stats" style="background:transparent; padding:0; border-left:0;">
+                    <div class="stat"><strong>Experience</strong> <span>5+ years</span></div>
+                    <div class="stat"><strong>CSAT Score</strong> <span>95%</span></div>
+                    <div class="stat"><strong>Cases Resolved</strong> <span>400+</span></div>
+                    <div class="stat"><strong>Support Channels</strong> <span>Phone · Email · Chat</span></div>
+                    <div class="stat"><strong>Availability</strong> <span>Remote · Flexible</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ EXPERIENCE (timeline) ═══ -->
+        <section class="card" style="margin-bottom:32px;">
+            <div class="section-title">
+                <i class="fas fa-briefcase"></i> Work Experience
+            </div>
+            <div class="timeline">
+
+                <!-- 1 -->
+                <div class="timeline-item">
+                    <div class="exp-header">
+                        <div>
+                            <h3>Microsoft - Windows OS Technical Support Engineer II</h3>
+                            <span class="company">Teknowledge</span>
+                        </div>
+                        <span class="date">Jul 2025 – Present</span>
+                    </div>
+                    <ul class="exp-desc">
+                        <li>Tier 2 support for Windows OS, M365, Office, Outlook, OneDrive, Teams via phone, email &amp; chat.</li>
+                        <li>Diagnosed complex OS, user account, licensing, sync, and connectivity issues.</li>
+                        <li>Managed incident lifecycle; improved first-contact resolution &amp; reduced repeat incidents by 15%.</li>
+                        <li>Configured user accounts, permissions, applied security best practices &amp; patching.</li>
+                        <li>Maintained CRM documentation; collaborated with Tier 2/3 engineers &amp; product teams.</li>
+                    </ul>
+                </div>
+
+                <!-- 2 -->
+                <div class="timeline-item">
+                    <div class="exp-header">
+                        <div>
+                            <h3>Customer Success Account Manager Support Specialist – L2</h3>
+                            <span class="company">Teknowledge</span>
+                        </div>
+                        <span class="date">Oct 2023 – Jun 2025</span>
+                    </div>
+                    <ul class="exp-desc">
+                        <li>Delivered support via phone, email, and Microsoft Teams; managed full case lifecycle.</li>
+                        <li>Reduced repeat cases by 15% through proactive communication &amp; thorough troubleshooting.</li>
+                        <li>Built strong customer relationships; escalated complex issues while maintaining accountability.</li>
+                        <li>Analyzed trends to identify process improvements; created documentation for knowledge sharing.</li>
+                    </ul>
+                </div>
+
+                <!-- 3 -->
+                <div class="timeline-item">
+                    <div class="exp-header">
+                        <div>
+                            <h3>Customer Success Sales &amp; Onboarding Specialist – L2</h3>
+                            <span class="company">Moove</span>
+                        </div>
+                        <span class="date">2021 – 2023</span>
+                    </div>
+                    <ul class="exp-desc">
+                        <li>Support via email, live chat, phone, video, social media; resolved issues &amp; ensured positive CX.</li>
+                        <li>Provided payment/product support; escalated complex issues to appropriate teams.</li>
+                        <li>Supported sales &amp; onboarding using CRM tools (HubSpot, SumSub); created training materials.</li>
+                        <li>Co-launched Moove Motor-Bike Project (<strong class="text-accent">700+ bikes</strong> in Ibadan) and Kenya market (<strong class="text-accent">50+ trucks</strong>, 100+ Uber bikes).</li>
+                        <li>Co-assisted Ghana launch (<strong class="text-accent">200 cars</strong>); onboarded <strong class="text-accent">500+</strong> drivers in 7 days.</li>
+                    </ul>
+                </div>
+
+                <!-- 4 -->
+                <div class="timeline-item">
+                    <div class="exp-header">
+                        <div>
+                            <h3>Sales Assistant</h3>
+                            <span class="company">Moove</span>
+                        </div>
+                        <span class="date">Jun 2020 – Apr 2021</span>
+                    </div>
+                    <ul class="exp-desc">
+                        <li>First point of contact for customer inquiries and complaints; ensured timely resolution.</li>
+                        <li>Provided accurate product/service information; supported sales campaigns &amp; lead follow-up.</li>
+                        <li>Recorded interactions in CRM; collaborated with sales team for smooth service delivery.</li>
+                    </ul>
+                </div>
+
+                <!-- 5 -->
+                <div class="timeline-item" style="padding-bottom:0;">
+                    <div class="exp-header">
+                        <div>
+                            <h3>Content Management &amp; Administrator Support</h3>
+                            <span class="company">EKSU Smart School (Edu-Tech)</span>
+                        </div>
+                        <span class="date">Sep 2017 – Nov 2019</span>
+                    </div>
+                    <ul class="exp-desc">
+                        <li>Onboarded and trained clients on platform usage; provided data validation &amp; compliance support.</li>
+                        <li>Managed student/lecturer inquiries; led a team of five for administrative support.</li>
+                        <li>Maintained accurate records and communication workflows.</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ═══ SKILLS ═══ -->
+        <section class="card" style="margin-bottom:32px;">
+            <div class="section-title">
+                <i class="fas fa-cogs"></i> Technical Skills
+            </div>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h4>Cloud &amp; Systems</h4>
+                    <div class="tag-group">
+                        <span>Azure VM</span>
+                        <span>Windows OS</span>
+                        <span>Cloud Identity</span>
+                        <span>Google Suite</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h4>Support Tools</h4>
+                    <div class="tag-group">
+                        <span>Dynamics 365</span>
+                        <span>Power BI</span>
+                        <span>Teams</span>
+                        <span>Slack</span>
+                        <span>ServiceNow</span>
+                        <span>Zendesk</span>
+                        <span>HubSpot</span>
+                        <span>GitHub</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h4>Data &amp; Productivity</h4>
+                    <div class="tag-group">
+                        <span>Microsoft Office</span>
+                        <span>Data Entry</span>
+                        <span>Documentation</span>
+                        <span>Canva</span>
+                        <span>Gemini</span>
+                        <span>ChatGPT</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ ACHIEVEMENTS ═══ -->
+        <section class="card" style="margin-bottom:32px;">
+            <div class="section-title">
+                <i class="fas fa-trophy"></i> Key Achievements
+            </div>
+            <div class="achieve-grid">
+                <div class="achieve-card">
+                    <span class="num">95%</span>
+                    <div class="label">Quality Score</div>
+                    <div class="desc">Achieved with Microsoft customers in Q2 2025 &amp; Q1 2026.</div>
+                </div>
+                <div class="achieve-card">
+                    <span class="num">400+</span>
+                    <div class="label">Cases Resolved</div>
+                    <div class="desc">Across M365, Office, and Windows OS for EMEA users.</div>
+                </div>
+                <div class="achieve-card">
+                    <span class="num">700+</span>
+                    <div class="label">Moove Bikes</div>
+                    <div class="desc">Co-launched Motor-Bike Project in Ibadan, Oyo State.</div>
+                </div>
+                <div class="achieve-card">
+                    <span class="num">50+</span>
+                    <div class="label">Kenya Trucks</div>
+                    <div class="desc">Co-launched Kenya market with trucks &amp; 100+ Uber bikes.</div>
+                </div>
+                <div class="achieve-card">
+                    <span class="num">200</span>
+                    <div class="label">Ghana Cars</div>
+                    <div class="desc">Co-launched Ghana market fleet.</div>
+                </div>
+                <div class="achieve-card">
+                    <span class="num">500+</span>
+                    <div class="label">Drivers Onboarded</div>
+                    <div class="desc">Within 7 business days, as projected.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ EDUCATION & CERTIFICATIONS ═══ -->
+        <section class="card">
+            <div class="section-title">
+                <i class="fas fa-graduation-cap"></i> Education &amp; Certifications
+            </div>
+            <div class="edu-cert-grid">
+                <div class="edu-list">
+                    <div class="edu-item">
+                        <span class="name">B.Sc Geography and Planning Science</span>
+                        <span class="meta">Ekiti State University</span>
+                    </div>
+                    <div class="edu-item">
+                        <span class="name">WAEC</span>
+                        <span class="meta">Ilasan Junior/Senior Secondary School, Lagos</span>
+                    </div>
+                    <div style="margin-top:12px; font-size:14px; color:var(--text-muted);">
+                        <i class="fas fa-check-circle" style="color:var(--accent);"></i> National Youth Service Corps (NYSC) · 2018 – 2019
+                    </div>
+                </div>
+                <div>
+                    <div style="font-weight:600; font-size:15px; color:var(--primary); margin-bottom:10px;">
+                        <i class="fas fa-certificate" style="color:var(--accent); margin-right:8px;"></i> Training &amp; Certifications
+                    </div>
+                    <div class="cert-list">
+                        <span><i class="fas fa-check-circle"></i> Alison – IT Support &amp; Security (in view)</span>
+                        <span><i class="fas fa-check-circle"></i> Loubby.Ai – Low-Code Automation (in view)</span>
+                        <span><i class="fas fa-check-circle"></i> HP Life – Customer Experience (CX)</span>
+                        <span><i class="fas fa-check-circle"></i> Teknowledge – Communication Strategies</span>
+                        <span><i class="fas fa-check-circle"></i> Teknowledge – Fraud Prevention</span>
+                        <span><i class="fas fa-check-circle"></i> GAOTek – Product/Technical Support</span>
+                    </div>
+                    <div style="margin-top:14px; font-size:14px; color:var(--text-muted); background:var(--bg); padding:10px 16px; border-radius:var(--radius);">
+                        <i class="fas fa-wifi" style="color:var(--accent);"></i> Reliable internet · Remote-ready · Flexible shifts
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ FOOTER ═══ -->
+        <div class="footer-note">
+            <i class="fas fa-code"></i> Patrick Ahisu · Portfolio &nbsp;·&nbsp; <i class="fas fa-envelope" style="color:var(--accent);"></i> kunlexx33@gmail.com
+        </div>
+
+    </div>
+
+</body>
+</html>
